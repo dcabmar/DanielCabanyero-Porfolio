@@ -1,6 +1,12 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  integrations: [tailwind()]
+  // Si cambias de dominio, actualízalo aquí y en public/robots.txt
+  site: 'https://danielcabanyero-porfolio-nu-swart.vercel.app',
+  integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

@@ -1,5 +1,5 @@
 ---
-// src/components/Proyectos.astro
+import { proyectos } from '../data/proyectos';
 ---
 
 <section id="proyectos" class="py-20 md:py-32">
@@ -11,160 +11,24 @@
         </h2>
 
         <!-- Botones de Filtro -->
-        <div class="flex flex-wrap justify-center gap-3 mb-12">
-            <button class="filter-btn active px-6 py-2 rounded-full font-medium transition-all bg-cyan-600 text-white" data-filter="all">Todos</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="programacion">Programación</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="multimedia">Multimedia</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="diseño">Diseño</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="otros">Otros</button>
+        <div class="flex flex-wrap justify-center gap-3 mb-12" role="group" aria-label="Filtrar proyectos">
+            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-cyan-600 text-white" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="programacion" aria-pressed="false">Programación</button>
+            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="multimedia" aria-pressed="false">Multimedia</button>
+            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="diseño" aria-pressed="false">Diseño</button>
+            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="otros" aria-pressed="false">Otros</button>
         </div>
 
         <!-- Cuadrícula de Proyectos -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
-            
-            <!-- Proyecto 1: Programación -->
-            <a href="/proyecto/jumper" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion multimedia">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1774887217/Jumper_cover.png" alt="Jumper" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Jumper</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/carcassone" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1774889662/Favicon_xyald9.png" alt="Carcassone" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Recreación Web del Carcassonne</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/clicker" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1774891610/GTDM_g617bj.png" alt="Clicker" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">ETSIT Clicker</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/RV" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion diseño">
-                <img src="https://cdn.mos.cms.futurecdn.net/pDYk7ikxnKU5h6z2FdJrF4.jpg" alt="RV" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Simulador de alimentar palomas</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/FR" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion">
-                <img src="https://img.freepik.com/fotos-premium/concepto-autenticacion-reconocimiento-facial-sistema-seguridad-biometrica-tecnologia-reconocimiento-facial_1120246-1221.jpg" alt="Reconocimiento Facial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Reconocimiento Facial</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/Voz" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion multimedia">
-                <img src="https://www.pointblog.com/wp-content/uploads/2022/09/comment-faire-enregistrement-audio.jpg" alt="Resonance" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Resonance</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/2DGame" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion diseño">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1775244522/Moneda_oro_voqqom.png" alt="2D Game" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Escudos de Katzenpisse</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/IoT" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion">
-                <img src="https://static.vecteezy.com/system/resources/previews/010/225/320/original/iot-electronic-technology-line-icon-illustration-vector.jpg" alt="IoT" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">IoT Emergency System</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/3DGame" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion diseño">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1775251943/Blorg3_fk8rox.png" alt="3DGame" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Proyecto Blorg: Gelatina en problemas</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/TFG" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion diseño multimedia">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1775335381/TFG_d4t77v.png" alt="TFG" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">MELO-BLOB</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/ML" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion">
-                <img src="https://www.bloghispanodenegocios.com/wp-content/uploads/2022/01/Empresas-financieras-confiables.jpg" alt="ML" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Loan Payback Prediction</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/DL" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="programacion">
-                <img src="https://www.keysight.com/blogs/tech/bench/2022/04/29/media_1f417c394742292fdb3679dde5294c97bde8be41e.png?width=1200&format=pjpg&optimize=medium" alt="DL" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Urban Audio Classificator</h3>
-                </div>
-            </a>
-
-            <!-- Proyecto 2: Multimedia -->
-            <a href="/proyecto/narlen" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="multimedia diseño">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776270396/stick_uvfgc1.png" alt="Narlen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">The Last Adventure</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/poliwood" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="multimedia">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776271374/poliwood_bk57q4.png" alt="poliwood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Presentación de Poliwood</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/polizuma" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="multimedia">
-                <img src="https://static.thairath.co.th/media/dFQROr7oWzulq5Fa5LFcj5acUsPmOBGVLFYRv7kLixvbKZwjKjWAR9U0EVTaC9dLWjA.jpg" alt="polizuma" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Polizuma Seven</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/multi" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="multimedia">
-                <img src="https://img.freepik.com/premium-photo/professional-cameraman-is-filming-program-with-his-camera_1167344-88991.jpg" alt="Entrevistas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Entrevistas Cómicas</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/pan" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="multimedia">
-                <img src="https://www.mccb.es/wp-content/uploads/2020/07/shutterstock_1680253396FILEminimizer.jpg" alt="Desmigados" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Desmigados</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/miedo" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="multimedia">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776439106/huespedes_mmv1aq.png" alt="Huéspedes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Huéspedes</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/design" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="diseño">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776615549/character_muidv5.png" alt="Diseño" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">Blender Journey</h3>
-                </div>
-            </a>
-
-            <a href="/proyecto/wild" class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border border-white/10 shadow-lg" data-category="otros diseño multimedia">
-                <img src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776615548/wildnet_v7qoyg.png" alt="WildNet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div class="absolute inset-0 bg-slate-950/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
-                    <h3 class="text-2xl font-bold text-white tracking-wide">WildNet</h3>
-                </div>
-            </a>
-
-
+            {proyectos.map((proyecto) => (
+                <a href={`/proyecto/${proyecto.id}`} class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border-white/10 shadow-lg" data-category={proyecto.filtros.join(' ')}>
+                    <div class="w-full h-full flex flex-col items-center justify-center gap-5 p-6 text-center bg-[radial-gradient(ellipse_90%_80%_at_50%_0%,#0e7490,#0f172a_75%)]">
+                        <i class={`fa-solid ${proyecto.icono} text-7xl text-cyan-400 transition-transform duration-700 group-hover:scale-110`} aria-hidden="true"></i>
+                        <h3 class="text-2xl font-bold text-white tracking-wide">{proyecto.titulo}</h3>
+                    </div>
+                </a>
+            ))}
         </div>
 
     </div>
@@ -182,11 +46,13 @@
                 buttons.forEach(btn => {
                     btn.classList.remove('bg-cyan-600', 'text-white');
                     btn.classList.add('bg-white/5', 'text-gray-300');
+                    btn.setAttribute('aria-pressed', 'false');
                 });
 
                 // 2. Poner estilo activo al botón clicado
                 button.classList.remove('bg-white/5', 'text-gray-300');
                 button.classList.add('bg-cyan-600', 'text-white');
+                button.setAttribute('aria-pressed', 'true');
 
                 // 3. Filtrar las tarjetas
                 const filterValue = button.getAttribute('data-filter');

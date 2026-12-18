@@ -1,6 +1,4 @@
 ---
-// src/components/Header.astro
-
 // Obtenemos la ruta actual en la que está el usuario
 const pathname = Astro.url.pathname;
 
@@ -9,12 +7,12 @@ const esInicio = pathname === '/' || pathname === '';
 const esProyectos = pathname.startsWith('/proyectos');
 ---
 
-<header class="bg-slate-950/80 py-4 border-b border-white/10 backdrop-blur-md fixed w-full top-0 z-50">
-    <div class="max-w-6xl mx-auto px-5 flex justify-between items-center">
+<header class="bg-slate-950/80 py-3 sm:py-4 border-b border-white/10 backdrop-blur-md fixed w-full top-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between items-center">
         
         <div class="flex flex-col text-white">
             <span class="text-xl font-bold underline decoration-2 decoration-cyan-400">Daniel Cabañero Martínez</span>
-            <span class="text-sm font-medium text-gray-400">Portafolio Creativo</span>
+            <span class="hidden sm:block text-sm font-medium text-gray-400">Portafolio Creativo</span>
         </div>
         
         <nav>
