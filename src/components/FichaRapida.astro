@@ -1,0 +1,50 @@
+---
+// Contenido que se abre al pulsar un cromo en la portada
+import Enlaces from './Enlaces.astro';
+import Miniatura from './Miniatura.astro';
+import type { Proyecto } from '../data/proyectos';
+import { idYoutube, reducida } from '../utils/imagenes';
+
+interface Props {
+  proyecto: Proyecto;
+  numero: number;
+}
+
+const { proyecto, numero } = Astro.props;
+const { id, titulo, categoria, descripcion, galeria, cromo } = proyecto;
+---
+
+<template id={`ficha-${id}`}>
+  <div class="dcab" style={{ background: cromo.color, color: cromo.tinta }}>
+    <b>{numero}</b>
+    <div>
+      <h2 id="titulo-ficha">{titulo}</h2>
+      <p>{categoria}</p>
+    </div>
+    <button class="cerrar btn" type="button" autofocus>Cerrar</button>
+  </div>
+  <div class="dcuerpo">
+    <p>{descripcion}</p>
+    {galeria.length > 0 && (
+      <div class="tira" tabindex="0" role="group" aria-label={`Galería de ${titulo}`}>
+        {galeria.map(({ tipo, url, miniatura }, i) => {
+          const video = tipo === 'youtube' && idYoutube(url);
+          return (
+            <a
+              href={video ? `https://www.youtube.com/watch?v=${video}` : url}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${tipo === 'imagen' ? 'Ver imagen' : 'Ver vídeo'} ${i + 1} de ${titulo}`}
+            >
+              {video ? <Miniatura video={video} imagen={miniatura} /> : tipo === 'imagen' ? <img src={reducida(url, 600)} alt="" loading="lazy" /> : <span class="solo">Vídeo</span>}
+            </a>
+          );
+        })}
+      </div>
+    )}
+    <div class="acciones">
+      <a class="btn" href={`/proyecto/${id}`}>Ver página completa</a>
+      <Enlaces proyecto={proyecto} />
+    </div>
+  </div>
+</template>

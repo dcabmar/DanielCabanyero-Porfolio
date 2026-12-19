@@ -1,0 +1,12 @@
+---
+// Miniatura de un vídeo de YouTube con el botón de reproducir.
+interface Props {
+  video: string;
+  imagen?: string;
+}
+
+const { video, imagen = `https://i.ytimg.com/vi/${video}/maxresdefault.jpg` } = Astro.props;
+---
+
+<img class="miniatura" src={imagen} alt="" loading="lazy" />
+<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></span>

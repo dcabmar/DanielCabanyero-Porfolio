@@ -1,28 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Competencias from '../components/Competencias.astro';
+import Proyectos from '../components/Proyectos.astro';
+import SobreMi from '../components/SobreMi.astro';
 import WIP from '../components/WIP.astro';
+import Competencias from '../components/Competencias.astro';
 import Contacto from '../components/Contacto.astro';
 import Footer from '../components/Footer.astro';
+// Los estilos de la página van después de los comunes, que carga Layout
+import '../styles/portada.css';
 ---
 
 <Layout
-	title="Daniel Cabañero Martínez | Portafolio Creativo"
-	descripcion="Graduado en Tecnología Digital y Multimedia, cursando un máster en Inteligencia Artificial. Programación, diseño y producción audiovisual."
+  title="Daniel Cabañero Martínez | Portafolio Creativo"
+  descripcion="Graduado en Tecnología Digital y Multimedia, cursando un máster en Inteligencia Artificial. Programación, diseño y producción audiovisual."
 >
-	
-	<Header />
-	
-	<main class="space-y-12">
-		<Hero />
-		<WIP />
-		<Competencias />
-		
-		<Contacto />
-	</main>
-	
-	<Footer />
-
+  <Hero />
+  <main>
+    <Proyectos />
+    <SobreMi />
+    <WIP />
+    <Competencias />
+    <Contacto />
+  </main>
+  <Footer />
 </Layout>

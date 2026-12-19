@@ -1,29 +1,34 @@
-<section id="inicio" class="pt-32 pb-16 md:pt-40 md:pb-24">
-    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-[1fr_2fr] gap-12 items-center">
-        
-        <div class="flex justify-center md:justify-end">
-            <img 
-        src="https://res.cloudinary.com/dzjo5zpmz/image/upload/v1774626761/perfil_rawfkv.jpg" 
-        alt="Daniel Cabañero Martínez" 
-        class="w-full max-w-[280px] h-auto rounded-xl border-2 border-white shadow-2xl"
-    />
-        </div>
+---
+import Cromo from './Cromo.astro';
+import Header from './Header.astro';
+import { proyectos } from '../data/proyectos';
+import { reducida } from '../utils/imagenes';
 
-        <div class="space-y-5 text-white">
-            <h1 class="text-5xl font-extrabold leading-tight">Sobre mí</h1>
-            <p class="text-lg leading-relaxed">
-                Soy Daniel Cabañero Martínez, graduado en Tecnología Digital y Multimedia y actualmente cursando un Máster de Formación Permanente en Inteligencia Artificial.
-            </p>
-            <p class="text-lg leading-relaxed">
-                Mi perfil fusiona la lógica de la programación con la creatividad del marketing digital y la producción audiovisual.
-            </p>
-            <p class="text-lg leading-relaxed">
-                He aplicado estos conocimientos profesionalmente en empresas como Celestica, implementando soluciones de IA y automatización de documentos.
-            </p>
-            <p class="text-lg leading-relaxed font-medium">
-                Busco aportar innovación, narrativa visual y solidez técnica a proyectos desafiantes.
-            </p>
-        </div>
+// Cromos pegados alrededor de la foto; la posición de cada uno está en portada.css
+const pegados = ['3DGame', 'TFG', 'miedo', 'DL', 'polizuma'];
+const perfil = 'https://res.cloudinary.com/dzjo5zpmz/image/upload/v1774626761/perfil_rawfkv.jpg';
+---
 
+<header class="tapa" id="inicio">
+  <Header />
+  <h1>Daniel<br />Cabañero<br />Martínez</h1>
+  <div class="intro">
+    <p>Mi perfil fusiona la lógica de la programación con la creatividad del marketing digital y la producción audiovisual.</p>
+    <a class="btn lleno" href="#proyectos">Ver los {proyectos.length} proyectos</a>
+  </div>
+  <div class="pegados">
+    <div class="cromo yo">
+      <span class="foto"><img src={reducida(perfil, 800)} alt="Daniel Cabañero Martínez" fetchpriority="high" /></span>
+      <span class="rotulo"><span>Daniel Cabañero</span></span>
     </div>
-</section>
+    {pegados.map((id, i) => {
+      const indice = proyectos.findIndex((p) => p.id === id);
+      const proyecto = proyectos[indice];
+      return proyecto && (
+        <a class={`cromo s${i + 1}`} href={`/proyecto/${id}`} data-abre={id} aria-label={proyecto.titulo}>
+          <Cromo proyecto={proyecto} numero={indice + 1} />
+        </a>
+      );
+    })}
+  </div>
+</header>

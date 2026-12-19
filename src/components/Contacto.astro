@@ -1,43 +1,37 @@
-<section id="contacto" class="py-24">
-    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-[1fr_1.5fr] gap-16 items-start">
-        
-        <div class="text-white space-y-6">
-            <h2 class="text-4xl sm:text-5xl font-extrabold leading-tight">¿Quieres contactarme?</h2>
-            
-            <div class="flex gap-4 pt-6">
-                <a href="https://www.linkedin.com/in/daniel-caba%C3%B1ero-mart%C3%ADnez-632b76292/" target="_blank" rel="noopener noreferrer" aria-label="Perfil de LinkedIn" class="flex justify-center items-center w-11 h-11 rounded-full bg-gray-900 text-white text-xl hover:scale-110 transition-all hover:bg-gray-800 shadow-md">
-                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                </a>
-            </div>
-        </div>
+<section class="contacto" id="contacto">
+  <div>
+    <h2>¿Quieres contactarme?</h2>
+    <a class="btn" href="https://www.linkedin.com/in/daniel-caba%C3%B1ero-mart%C3%ADnez-632b76292/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
 
-        <form action="https://formsubmit.co/dcabmar277@gmail.com" method="POST" class="flex flex-col gap-5 bg-white/5 p-6 sm:p-10 rounded-2xl border border-white/10 backdrop-blur-xs shadow-xl">
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="flex flex-col gap-1.5">
-                    <label for="first-name" class="text-xs font-semibold text-white">Nombre</label>
-                    <input type="text" id="first-name" name="first-name" required class="px-4 py-3 rounded-md border border-white/30 bg-white/10 text-white placeholder:text-white/50 focus:outline-hidden focus:border-white/70 transition-colors" />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                    <label for="last-name" class="text-xs font-semibold text-white">Apellidos</label>
-                    <input type="text" id="last-name" name="last-name" required class="px-4 py-3 rounded-md border border-white/30 bg-white/10 text-white placeholder:text-white/50 focus:outline-hidden focus:border-white/70 transition-colors" />
-                </div>
-            </div>
-
-            <div class="flex flex-col gap-1.5">
-                <label for="email" class="text-xs font-semibold text-white">Correo electrónico</label>
-                <input type="email" id="email" name="email" required class="px-4 py-3 rounded-md border border-white/30 bg-white/10 text-white placeholder:text-white/50 focus:outline-hidden focus:border-white/70 transition-colors" />
-            </div>
-
-            <div class="flex flex-col gap-1.5">
-                <label for="message" class="text-xs font-semibold text-white">Mensaje</label>
-                <textarea id="message" name="message" rows="6" required class="px-4 py-3 rounded-md border border-white/30 bg-white/10 text-white placeholder:text-white/50 focus:outline-hidden focus:border-white/70 transition-colors resize-none"></textarea>
-            </div>
-
-            <button type="submit" class="mt-4 px-6 py-3.5 bg-[#E0E0E0] text-gray-900 text-lg font-bold rounded-lg hover:bg-white active:scale-[0.98] transition-all shadow-md">Enviar</button>
-            
-            <input type="hidden" name="_captcha" value="false">
-        </form>
-
-    </div>
+  <div class="cupon">
+    <form class="form" action="https://formsubmit.co/dcabmar277@gmail.com" method="POST">
+      <label>Nombre<input type="text" name="first-name" autocomplete="given-name" required /></label>
+      <label>Apellidos<input type="text" name="last-name" autocomplete="family-name" required /></label>
+      <label class="ancho">Correo electrónico<input type="email" name="email" autocomplete="email" required /></label>
+      <label class="ancho">Mensaje<textarea name="message" rows="5" required></textarea></label>
+      <div class="ancho pie">
+        <button class="btn lleno" type="submit">Enviar</button>
+        <p role="status"></p>
+      </div>
+      <input type="hidden" name="_captcha" value="false" />
+    </form>
+  </div>
 </section>
+
+<script>
+  // Marca los campos que faltan. Sin JavaScript, avisa el propio navegador
+  const form = document.querySelector<HTMLFormElement>('.form')!;
+  const estado = form.querySelector('[role=status]')!;
+  form.noValidate = true;
+  form.addEventListener('submit', (e) => {
+    const campos = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+    const malos = campos.filter((campo) => !campo.checkValidity());
+    campos.forEach((campo) => campo.setAttribute('aria-invalid', String(malos.includes(campo))));
+    estado.textContent = malos.length ? 'Revisa los campos marcados para poder enviar el mensaje.' : '';
+    if (malos.length) {
+      e.preventDefault();
+      malos[0].focus();
+    }
+  });
+</script>

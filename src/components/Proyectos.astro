@@ -1,73 +1,116 @@
 ---
+import Cromo from './Cromo.astro';
+import FichaRapida from './FichaRapida.astro';
 import { proyectos } from '../data/proyectos';
+
+const filtros = [
+  ['all', 'Todos'],
+  ['programacion', 'Programación'],
+  ['multimedia', 'Multimedia'],
+  ['diseño', 'Diseño'],
+  ['otros', 'Otros'],
+];
+// Inclinación de cada cromo, en grados; se repite cada ocho
+const giros = [-1.6, 1.1, -0.5, 1.9, -1, 0.7, 1.5, -2];
 ---
 
-<section id="proyectos" class="py-20 md:py-32">
-    <div class="max-w-6xl mx-auto px-5">
-        
-        <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-10 text-center relative inline-block left-1/2 -translate-x-1/2">
-            Mis Proyectos
-            <span class="absolute -bottom-3 left-0 w-full h-1 bg-cyan-500 rounded-full"></span>
-        </h2>
-
-        <!-- Botones de Filtro -->
-        <div class="flex flex-wrap justify-center gap-3 mb-12" role="group" aria-label="Filtrar proyectos">
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-cyan-600 text-white" data-filter="all" aria-pressed="true">Todos</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="programacion" aria-pressed="false">Programación</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="multimedia" aria-pressed="false">Multimedia</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="diseño" aria-pressed="false">Diseño</button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white/5 text-gray-300 hover:bg-white/10" data-filter="otros" aria-pressed="false">Otros</button>
-        </div>
-
-        <!-- Cuadrícula de Proyectos -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
-            {proyectos.map((proyecto) => (
-                <a href={`/proyecto/${proyecto.id}`} class="project-card group relative block overflow-hidden rounded-2xl w-full h-80 border border-white/10 shadow-lg" data-category={proyecto.filtros.join(' ')}>
-                    <div class="w-full h-full flex flex-col items-center justify-center gap-5 p-6 text-center bg-[radial-gradient(ellipse_90%_80%_at_50%_0%,#0e7490,#0f172a_75%)]">
-                        <i class={`fa-solid ${proyecto.icono} text-7xl text-cyan-400 transition-transform duration-700 group-hover:scale-110`} aria-hidden="true"></i>
-                        <h3 class="text-2xl font-bold text-white tracking-wide">{proyecto.titulo}</h3>
-                    </div>
-                </a>
-            ))}
-        </div>
-
+<section class="hoja" id="proyectos">
+  <div class="cabecera">
+    <h2>Proyectos</h2>
+    <div class="filtros" role="group" aria-label="Filtrar proyectos">
+      {filtros.map(([filtro, texto]) => (
+        <button type="button" data-filtro={filtro} aria-pressed={filtro === 'all' ? 'true' : 'false'}>{texto}</button>
+      ))}
     </div>
+  </div>
+
+  <ul class="rejilla">
+    {proyectos.map((proyecto, i) => (
+      <li class:list={['hueco', proyecto.cromo.doble?.map((pantalla) => `doble-${pantalla}`)]} data-filtros={proyecto.filtros.join(' ')}>
+        <span class="impreso" aria-hidden="true"><b>{i + 1}</b>{proyecto.titulo}</span>
+        <a class="cromo" href={`/proyecto/${proyecto.id}`} data-abre={proyecto.id} style={{ '--giro': `${giros[i % giros.length]}deg` }}>
+          <Cromo proyecto={proyecto} numero={i + 1} />
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
 
-<!-- Script para hacer funcionar los filtros -->
+<dialog class="ficha" aria-labelledby="titulo-ficha"><div class="dorso"></div></dialog>
+{proyectos.map((proyecto, i) => <FichaRapida proyecto={proyecto} numero={i + 1} />)}
+
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const buttons = document.querySelectorAll('.filter-btn');
-        const cards = document.querySelectorAll('.project-card');
+  // Filtros: los cromos que no coinciden se despegan y dejan su hueco
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  botones.forEach((boton) =>
+    boton.addEventListener('click', () => {
+      const filtro = boton.dataset.filtro!;
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+      document.querySelectorAll<HTMLElement>('[data-filtros]').forEach((hueco) => {
+        const coincide = filtro === 'all' || hueco.dataset.filtros!.split(' ').includes(filtro);
+        hueco.classList.toggle('fuera', !coincide);
+      });
+    }),
+  );
 
-        buttons.forEach(button => {
-            button.addEventListener('click', () => {
-                // 1. Quitar estilos activos de todos los botones
-                buttons.forEach(btn => {
-                    btn.classList.remove('bg-cyan-600', 'text-white');
-                    btn.classList.add('bg-white/5', 'text-gray-300');
-                    btn.setAttribute('aria-pressed', 'false');
-                });
+  // Ficha rápida: el cromo gira y se abre desde su sitio; con teclado aparece sin animación
+  const ficha = document.querySelector<HTMLDialogElement>('dialog.ficha')!;
+  const dorso = ficha.querySelector<HTMLElement>('.dorso')!;
+  const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+  const curva = 'cubic-bezier(.23,1,.32,1)';
+  const abierta = 'perspective(1400px) translate(0px,0px) scale(1) rotateY(0deg)';
+  let origen: HTMLElement;
+  let animada = false;
+  let animacion: Animation | undefined;
 
-                // 2. Poner estilo activo al botón clicado
-                button.classList.remove('bg-white/5', 'text-gray-300');
-                button.classList.add('bg-cyan-600', 'text-white');
-                button.setAttribute('aria-pressed', 'true');
+  function enElCromo() {
+    const a = origen.getBoundingClientRect();
+    const b = ficha.getBoundingClientRect();
+    const x = a.x + a.width / 2 - b.x - b.width / 2;
+    const y = a.y + a.height / 2 - b.y - b.height / 2;
+    return `perspective(1400px) translate(${x}px,${y}px) scale(${Math.max(a.width / b.width, 0.25)}) rotateY(-70deg)`;
+  }
 
-                // 3. Filtrar las tarjetas
-                const filterValue = button.getAttribute('data-filter');
+  function abrir(e: MouseEvent) {
+    // Con Ctrl, Cmd o Mayús se abre la página en otra pestaña, como cualquier enlace
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    animacion?.cancel();
+    origen = e.currentTarget as HTMLElement;
+    animada = e.detail > 0 && !menosMovimiento.matches;
+    const plantilla = document.getElementById(`ficha-${origen.dataset.abre}`) as HTMLTemplateElement;
+    dorso.replaceChildren(plantilla.content.cloneNode(true));
+    dorso.querySelector('.cerrar')!.addEventListener('click', cerrar);
+    ficha.showModal();
+    dorso.scrollTop = 0;
+    if (animada) {
+      animacion = dorso.animate(
+        [{ transform: enElCromo(), opacity: 0.2 }, { transform: abierta, opacity: 1 }],
+        { duration: 420, easing: curva },
+      );
+    }
+  }
 
-                cards.forEach(card => {
-                    const categoriasDelProyecto = card.getAttribute('data-category').split(' ');
-                    if (filterValue === 'all' || categoriasDelProyecto.includes(filterValue)) {
-                        card.style.display = 'block'; // Mostrar
-                        // Pequeña animación de opacidad para que no sea tan brusco
-                        card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'forwards' });
-                    } else {
-                        card.style.display = 'none'; // Ocultar
-                    }
-                });
-            });
-        });
-    });
+  function cerrar() {
+    if (!animada) return ficha.close();
+    // Parte de donde esté, por si se cierra a mitad de la apertura
+    const { transform, opacity } = getComputedStyle(dorso);
+    const desde = { transform: transform === 'none' ? abierta : transform, opacity };
+    animacion?.cancel();
+    const salida = dorso.animate([desde, { transform: enElCromo(), opacity: 0 }], { duration: 240, easing: curva, fill: 'forwards' });
+    animacion = salida;
+    salida.onfinish = () => {
+      ficha.close();
+      salida.cancel();
+    };
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-abre]').forEach((cromo) => cromo.addEventListener('click', abrir));
+  ficha.addEventListener('click', (e) => {
+    if (e.target === ficha) cerrar();
+  });
+  ficha.addEventListener('close', () => {
+    animacion?.cancel();
+    origen.focus({ preventScroll: true });
+  });
 </script>

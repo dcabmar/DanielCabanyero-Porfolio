@@ -4,7 +4,7 @@ Mi portafolio web, con los proyectos de programación, multimedia y diseño que 
 
 **Web:** https://danielcabanyero-porfolio-nu-swart.vercel.app
 
-Hecho con [Astro](https://astro.build) y [Tailwind CSS](https://tailwindcss.com).
+Hecho con [Astro](https://astro.build) y CSS.
 
 ## Verlo en local
 
@@ -25,7 +25,7 @@ La web se abre en http://localhost:4321 y se actualiza al guardar cambios.
 
 ## Añadir un proyecto
 
-Todos los proyectos están en `src/data/proyectos.ts`. Añade un bloque a la lista y se crean solas la tarjeta y su página:
+Todos los proyectos están en `src/data/proyectos.ts`. Añade un bloque a la lista y se crean solos su cromo en la portada y su página:
 
 ```ts
 {
@@ -33,7 +33,14 @@ Todos los proyectos están en `src/data/proyectos.ts`. Añade un bloque a la lis
   titulo: 'Mi proyecto',
   categoria: 'Página Web',
   filtros: ['programacion', 'diseño'], // programacion, multimedia, diseño u otros
-  icono: 'fa-code', // icono de la tarjeta, de fontawesome.com (gratuitos, estilo solid)
+  cromo: {
+    imagen: 'https://...', // de Cloudinary, o un archivo de public/assets/cromos/
+    entera: true, // opcional: muestra la imagen entera en vez de recortarla
+    fondo: '#fff', // color detrás de la imagen
+    color: '#123C7A', // rótulo del cromo y cabecera de su página
+    tinta: '#fff', // texto sobre ese color
+    doble: ['ordenador'], // opcional: pantallas en las que ocupa dos columnas
+  },
   portada: 'https://...', // opcional: imagen de Cloudinary al compartir el enlace
   descripcion: 'De qué trata el proyecto.',
   enlaceRepo: 'https://github.com/...', // opcional, igual que enlaceDemo y trailer
@@ -43,19 +50,23 @@ Todos los proyectos están en `src/data/proyectos.ts`. Añade un bloque a la lis
 },
 ```
 
-En los vídeos de YouTube, usa la dirección de inserción: `https://www.youtube.com/embed/...`.
+La rejilla tiene 5 columnas en ordenador, 3 en tableta y 2 en móvil. Al añadir un proyecto, ajusta los cromos dobles (`doble`) si la última fila queda con huecos.
+
+En los vídeos de YouTube, usa la dirección de inserción: `https://www.youtube.com/embed/...`. Si la miniatura sale gris, añade `miniatura: 'https://i.ytimg.com/vi/CÓDIGO/hqdefault.jpg'`.
 
 ## Estructura
 
 ```text
-public/              Iconos, imágenes y robots.txt
+public/              Iconos, imágenes, tipografías y robots.txt
 src/
-├── components/      Secciones de la web (cabecera, contacto, tarjetas...)
+├── components/      Secciones de la web (portada, cromos, contacto...)
 ├── data/            Datos de los proyectos
 ├── layouts/         Estructura común y etiquetas para buscadores y redes
-├── pages/           Inicio, proyectos y página de cada proyecto
-├── styles/          Estilos globales
-└── utils/           Textos e imágenes para compartir
+├── pages/           Inicio y página de cada proyecto
+├── styles/          Estilos comunes, de la portada y de los proyectos
+└── utils/           Imágenes reducidas y textos para compartir
 ```
+
+Los iconos de `public/assets/cromos/` están hechos con [Font Awesome Free](https://fontawesome.com) (CC BY 4.0).
 
 Si cambia el dominio, hay que actualizarlo en `astro.config.mjs` y en `public/robots.txt`.

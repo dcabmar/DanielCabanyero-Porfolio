@@ -1,0 +1,20 @@
+---
+// Interior de un cromo: imagen y rótulo con su número
+import type { Proyecto } from '../data/proyectos';
+import { reducida } from '../utils/imagenes';
+
+interface Props {
+  proyecto: Proyecto;
+  numero: number;
+}
+
+const { proyecto, numero } = Astro.props;
+const { imagen, entera, fondo, color, tinta } = proyecto.cromo;
+---
+
+<span class="foto" style={{ background: fondo }}>
+  <img src={reducida(imagen, 800)} alt="" class:list={{ entera, icono: imagen.endsWith('.svg') }} />
+</span>
+<span class="rotulo" style={{ background: color, color: tinta }}>
+  <b>{numero}</b><span>{proyecto.titulo}</span>
+</span>

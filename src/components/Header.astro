@@ -1,44 +1,13 @@
 ---
-// Obtenemos la ruta actual en la que está el usuario
-const pathname = Astro.url.pathname;
-
-// Creamos unas variables booleanas (verdadero/falso) para saber dónde estamos
-const esInicio = pathname === '/' || pathname === '';
-const esProyectos = pathname.startsWith('/proyectos');
+// Barra superior. En las páginas de proyecto cambia el título por la vuelta al álbum
+const esInicio = Astro.url.pathname === '/';
 ---
 
-<header class="bg-slate-950/80 py-3 sm:py-4 border-b border-white/10 backdrop-blur-md fixed w-full top-0 z-50">
-    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between items-center">
-        
-        <div class="flex flex-col text-white">
-            <span class="text-xl font-bold underline decoration-2 decoration-cyan-400">Daniel Cabañero Martínez</span>
-            <span class="hidden sm:block text-sm font-medium text-gray-400">Portafolio Creativo</span>
-        </div>
-        
-        <nav>
-            <ul class="flex gap-6 font-semibold text-gray-300">
-                <!-- Si esInicio es true, pintamos el subrayado cian. Si no, lo dejamos normal -->
-                <li>
-                    <a href="/" class={`transition-colors pb-1 ${esInicio ? 'text-cyan-400 border-b-2 border-cyan-400' : 'hover:text-cyan-400'}`}>
-                        Inicio
-                    </a>
-                </li>
-                
-                <!-- Lo mismo para Proyectos -->
-                <li>
-                    <a href="/proyectos" class={`transition-colors pb-1 ${esProyectos ? 'text-cyan-400 border-b-2 border-cyan-400' : 'hover:text-cyan-400'}`}>
-                        Proyectos
-                    </a>
-                </li>
-                
-                <!-- Contacto es un ancla a la página de inicio, así que lo dejamos como hover simple -->
-                <li>
-                    <a href="/#contacto" class="hover:text-cyan-400 transition-colors pb-1">
-                        Contacto
-                    </a>
-                </li>
-            </ul>
-        </nav>
-        
-    </div>
-</header>
+<div class="barra">
+  {esInicio ? <span class="lema">Portafolio Creativo</span> : <a class="vuelta" href="/#proyectos">Volver al álbum</a>}
+  <nav aria-label="Principal">
+    {esInicio && <a href="#proyectos">Proyectos</a>}
+    <a href="/#sobre">Sobre mí</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
+</div>

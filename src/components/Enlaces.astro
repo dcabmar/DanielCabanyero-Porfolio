@@ -1,0 +1,14 @@
+---
+// Botones de enlace de un proyecto; solo salen los que tenga
+import type { Proyecto } from '../data/proyectos';
+
+interface Props {
+  proyecto: Proyecto;
+}
+
+const { enlaceRepo, enlaceDemo, trailer } = Astro.props.proyecto;
+---
+
+{enlaceRepo && <a class="btn" href={enlaceRepo} target="_blank" rel="noopener">Ver en GitHub</a>}
+{enlaceDemo && <a class="btn" href={enlaceDemo} target="_blank" rel="noopener">Ver proyecto</a>}
+{trailer && <a class="btn" href={trailer} target="_blank" rel="noopener">Ver Tráiler</a>}

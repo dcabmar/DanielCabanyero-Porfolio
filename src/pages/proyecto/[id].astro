@@ -1,106 +1,105 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
+import Cromo from '../../components/Cromo.astro';
+import Enlaces from '../../components/Enlaces.astro';
 import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import Miniatura from '../../components/Miniatura.astro';
 import { proyectos } from '../../data/proyectos';
+import { idYoutube, reducida } from '../../utils/imagenes';
 import { imagenCompartir, resumen } from '../../utils/seo';
+// Los estilos de la página van después de los comunes, que carga Layout
+import '../../styles/proyecto.css';
 
-// 1. Creamos una página por cada proyecto de src/data/proyectos.ts
+// Creamos una página por cada proyecto de src/data/proyectos.ts
 export function getStaticPaths() {
-  return proyectos.map((proyecto) => ({
+  return proyectos.map((proyecto, indice) => ({
     params: { id: proyecto.id },
-    props: { proyecto },
+    props: { proyecto, indice },
   }));
 }
 
-// 2. Recibimos los datos del proyecto actual
-const { proyecto } = Astro.props;
+const { proyecto, indice } = Astro.props;
+const { titulo, categoria, descripcion, cromo, enlaceRepo, enlaceDemo, trailer } = proyecto;
+
+// La imagen del cromo ya sale en grande arriba: no se repite en la galería
+const galeria = proyecto.galeria.filter(({ url }) => url !== cromo.imagen);
+
+const total = proyectos.length;
+const vecinos = [
+  { texto: 'Anterior', indice: (indice - 1 + total) % total, giro: '-2deg' },
+  { texto: 'Siguiente', indice: (indice + 1) % total, giro: '2deg' },
+];
 ---
 
-<Layout
-    title={`${proyecto.titulo} | Daniel Cabañero`}
-    descripcion={resumen(proyecto.descripcion)}
-    imagen={imagenCompartir(proyecto)}
->
+<Layout title={`${titulo} | Daniel Cabañero`} descripcion={resumen(descripcion)} imagen={imagenCompartir(proyecto)}>
+  <header class="fcab" style={{ background: cromo.color, color: cromo.tinta }}>
     <Header />
-    
-    <main class="pt-32 pb-20 px-5 max-w-5xl mx-auto text-gray-300 min-h-screen">
-        
-        <!-- Cabecera del Proyecto -->
-        <header class="mb-12 border-b border-white/10 pb-8">
-            <span class="text-cyan-400 font-semibold tracking-wider uppercase text-sm">{proyecto.categoria}</span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-3 mb-6">{proyecto.titulo}</h1>
-            
-            <p class="text-lg leading-relaxed mb-8">
-                {proyecto.descripcion}
-            </p>
+    <div class="ftitulo">
+      <p>{categoria}</p>
+      <h1>{titulo}</h1>
+    </div>
+    <div class="cromo grande"><Cromo proyecto={proyecto} numero={indice + 1} /></div>
+  </header>
 
-            <!-- Botones de Enlaces Dinámicos -->
-            <div class="flex flex-wrap gap-4">
-                {proyecto.enlaceRepo && (
-                    <a href={proyecto.enlaceRepo} target="_blank" class="px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-medium rounded-lg transition-colors">
-                        Ver Repositorio
-                    </a>
-                )}
-                
-                {proyecto.enlaceDemo && (
-                    <a href={proyecto.enlaceDemo} target="_blank" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-lg border border-slate-700 transition-colors">
-                        Ver Proyecto
-                    </a>
-                )}
+  <main>
+    <section class="fdescripcion">
+      <p>{descripcion}</p>
+      {(enlaceRepo || enlaceDemo || trailer) && <div class="acciones"><Enlaces proyecto={proyecto} /></div>}
+    </section>
 
-                {proyecto.trailer && (
-                    <a href={proyecto.trailer} target="_blank" class="px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-medium rounded-lg border border-slate-700 transition-colors">
-                        Ver Tráiler
-                    </a>
-                )}
-            </div>
-        </header>
+    {galeria.length > 0 && (
+      <section class="fgaleria">
+        <h2>Galería</h2>
+        <div class:list={['piezas', { una: galeria.length === 1 }]}>
+          {galeria.map(({ tipo, url, miniatura }, i) => {
+            if (tipo === 'youtube') {
+              const video = idYoutube(url);
+              return (
+                <button class="pieza video" type="button" data-video={video} aria-label={`Reproducir vídeo ${i + 1} de ${titulo}`}>
+                  <Miniatura video={video} imagen={miniatura} />
+                </button>
+              );
+            }
+            if (tipo === 'video') {
+              return <div class="pieza"><video controls preload="metadata" src={url} aria-label={`Vídeo ${i + 1} de ${titulo}`}></video></div>;
+            }
+            return (
+              <a class="pieza" href={url} target="_blank" rel="noopener">
+                <img src={reducida(url, 1400)} alt={`Imagen ${i + 1} de ${titulo}`} loading="lazy" />
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
 
-        <!-- Carrusel Nativo Ligero (solo si hay imágenes o vídeos) -->
-        {proyecto.galeria.length > 0 && (
-        <section>
-            <h2 class="text-2xl font-bold text-white mb-6">Galería</h2>
-            <div class="flex overflow-x-auto gap-6 snap-x snap-mandatory pb-4 [scrollbar-width:thin] [scrollbar-color:#475569_transparent]">
-                
-                {proyecto.galeria.map((media) => (
-                    <div class="snap-center shrink-0 w-full md:w-[80%] aspect-video rounded-xl overflow-hidden border border-white/10 shadow-lg flex items-center justify-center">
-                        
-                        {/* 1. Si es una IMAGEN */}
-                        {media.tipo === 'imagen' && (
-                            <div class="relative w-full h-full flex items-center justify-center overflow-hidden bg-slate-900">
-                                {/* Imagen de fondo borrosa */}
-                                <img src={media.url} class="absolute inset-0 w-full h-full object-cover blur-xl opacity-40 scale-110" aria-hidden="true" />
-                                {/* Imagen real nítida */}
-                                <img src={media.url} class="relative z-10 w-full h-full object-contain drop-shadow-2xl" alt={`Captura de ${proyecto.titulo}`} />
-                            </div>
-                        )}
-
-                        {/* 2. Si es un VÍDEO PURO (.mp4) */}
-                        {media.tipo === 'video' && (
-                            <video src={media.url} controls class="w-full h-full max-h-full object-contain outline-hidden"></video>
-                        )}
-
-                        {/* 3. Si es de YOUTUBE */}
-                        {media.tipo === 'youtube' && (
-                            <iframe 
-                                class="w-full h-full"
-                                src={media.url} 
-                                title={`Vídeo de ${proyecto.titulo}`} 
-                                frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                allowfullscreen>
-                            </iframe>
-                        )}
-
-                    </div>
-                ))}
-
-            </div>
-        </section>
-        )}
-
-    </main>
-
-    <Footer />
+    <nav class="saltos" aria-label="Otros proyectos">
+      {vecinos.map(({ texto, indice, giro }) => (
+        <a href={`/proyecto/${proyectos[indice].id}`}>
+          <span>{texto}</span>
+          <span class="cromo" style={{ '--giro': giro }}><Cromo proyecto={proyectos[indice]} numero={indice + 1} /></span>
+        </a>
+      ))}
+    </nav>
+  </main>
+  <Footer />
 </Layout>
+
+<script>
+  // El reproductor de YouTube solo se carga al pulsar el vídeo
+  document.querySelectorAll<HTMLButtonElement>('[data-video]').forEach((boton) =>
+    boton.addEventListener('click', () => {
+      const pieza = document.createElement('div');
+      pieza.className = 'pieza';
+      const reproductor = document.createElement('iframe');
+      reproductor.src = `https://www.youtube-nocookie.com/embed/${boton.dataset.video}?autoplay=1`;
+      reproductor.title = boton.getAttribute('aria-label')!.replace('Reproducir vídeo', 'Vídeo');
+      reproductor.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      reproductor.allowFullscreen = true;
+      pieza.append(reproductor);
+      boton.replaceWith(pieza);
+      reproductor.focus();
+    }),
+  );
+</script>

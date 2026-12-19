@@ -1,0 +1,184 @@
+/* Página de cada proyecto */
+body {
+  background: #fff;
+}
+html {
+  scrollbar-color: var(--tinta) #fff;
+}
+.fcab {
+  padding: 1.1rem var(--margen) clamp(2.5rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: end;
+}
+.vuelta {
+  padding: 0.65rem 0;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+}
+.fcab nav {
+  margin-right: -0.8rem;
+}
+.ftitulo {
+  align-self: center;
+  display: grid;
+  gap: 1rem;
+}
+.ftitulo p {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.ftitulo h1 {
+  white-space: normal;
+  font-size: clamp(2.3rem, 5.6vw, 5.8rem);
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.grande {
+  width: min(100%, 27rem);
+  aspect-ratio: 0.86;
+  justify-self: center;
+  --giro: 3deg;
+  margin-bottom: clamp(-9rem, -9vw, -4rem);
+  padding: 0.65rem;
+  animation: pegar 420ms var(--curva) backwards;
+}
+.grande .rotulo {
+  font-size: 1.05rem;
+}
+.fdescripcion {
+  padding: clamp(3rem, 6vw, 5.5rem) var(--margen);
+  display: grid;
+  gap: 1.8rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.fdescripcion p {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.5;
+  max-width: 36em;
+}
+.fdescripcion > * {
+  grid-column: 1;
+}
+.fgaleria {
+  background: var(--lila);
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--margen);
+}
+.fgaleria h2 {
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  margin-bottom: 2rem;
+}
+.piezas {
+  columns: 2;
+  column-gap: clamp(1rem, 2.4vw, 2rem);
+}
+.piezas.una {
+  columns: 1;
+  max-width: 64rem;
+}
+.pieza {
+  position: relative;
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: clamp(1rem, 2.4vw, 2rem);
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow:
+    0 1px 1px #2a103833,
+    0 7px 14px -5px #2a103859;
+  transition: transform 200ms var(--curva);
+}
+.pieza img,
+.pieza video {
+  width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 0.2rem;
+  display: block;
+}
+.pieza.video img,
+.pieza iframe {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  width: 100%;
+  border: 0;
+  display: block;
+  border-radius: 0.2rem;
+}
+.pieza .play {
+  width: 4rem;
+  height: 4rem;
+}
+.pieza .play svg {
+  width: 1.9rem;
+}
+.pieza:is(a, button):active {
+  transform: scale(0.985);
+}
+.saltos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--margen);
+}
+.saltos > a {
+  display: grid;
+  gap: 1rem;
+  font: 400 clamp(1.3rem, 2.6vw, 2.2rem)/1.1 var(--titulos);
+  text-decoration: none;
+  justify-items: start;
+}
+.saltos > a:last-child {
+  justify-items: end;
+}
+.saltos .cromo {
+  width: min(100%, 17rem);
+  aspect-ratio: 1.05;
+  font:
+    600 1rem/1.2 "Rethink Sans",
+    sans-serif;
+}
+@media (hover: hover) and (pointer: fine) {
+  .saltos > a:hover .cromo {
+    transform: rotate(0deg) translateY(-5px);
+  }
+  .pieza.video .play {
+    transition: transform 180ms var(--curva);
+  }
+  .pieza.video:hover .play {
+    transform: scale(1.08);
+  }
+}
+@media (max-width: 900px) {
+  .fcab,
+  .fdescripcion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fcab {
+    gap: 1.5rem;
+  }
+  .ftitulo h1 {
+    font-size: clamp(1.7rem, 9vw, 4.6rem);
+  }
+  .grande {
+    width: min(78%, 21rem);
+    margin-bottom: -5rem;
+  }
+  .fdescripcion {
+    padding-top: 7.5rem;
+  }
+}
+@media (max-width: 560px) {
+  .piezas {
+    columns: 1;
+  }
+  .saltos {
+    gap: 1rem;
+  }
+  .saltos .rotulo {
+    min-height: 3.2rem;
+  }
+}
