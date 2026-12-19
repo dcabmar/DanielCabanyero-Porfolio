@@ -40,13 +40,15 @@ export interface Proyecto {
   /** Botones de filtro en los que aparece el cromo */
   filtros: Filtro[];
   cromo: Cromo;
-  /** Imagen propia que sale al compartir el enlace; si falta, se usa la general */
+  /** Imagen propia que sale al compartir el enlace (de Cloudinary, o un archivo de 1200x630 en public); si falta, se usa la general */
   portada?: string;
   descripcion: string;
   /** Los botones de enlace solo aparecen si se indican */
   enlaceRepo?: string;
   enlaceDemo?: string;
   trailer?: string;
+  /** La página no repite en la galería la imagen del cromo, salvo que se indique aquí */
+  portadaEnGaleria?: boolean;
   /** Si está vacía, la página no muestra la sección "Galería" */
   galeria: Media[];
 }
@@ -307,10 +309,10 @@ export const proyectos: Proyecto[] = [
     filtros: ['multimedia'],
     cromo: {
       imagen: 'https://i.ytimg.com/vi/tNmXpR__GjA/maxresdefault.jpg',
+      entera: true,
       fondo: '#000',
       color: '#0A2A38',
       tinta: '#fff',
-      doble: ['ordenador'],
     },
     portada: 'https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776271374/poliwood_bk57q4.png',
     descripcion: 'En mi carrera se nos ocurrió la idea de formar un grupo de Generación Espontánea para hacer cortometrajes y aprender juntos de posproducción. Yo me encargué de la edición de vídeo y la composición/producción de la música en el vídeo de presentación del grupo. Además de salir de actor, claro. Os dejo el enlace junto a otro enlace al making-of donde hablo sobre mi trabajo en ese vídeo.',
@@ -364,7 +366,7 @@ export const proyectos: Proyecto[] = [
       fondo: '#333',
       color: '#F06060',
       tinta: '#240000',
-      doble: ['ordenador', 'tableta'],
+      doble: ['tableta'],
     },
     descripcion: 'Durante el segundo año de Poliwood se decidió hacer un concurso de cortometrajes entre los integrantes del grupo. El corto tenía que estar relacionado con la frase "pan comido" y teníamos que encargarnos del guion, la grabación, la edición, los efectos especiales y la música. En mi equipo actué, ayudé en la edición de vídeo, edité el audio y compuse la banda sonora. Os dejo el corto junto al making of de este mismo.',
     galeria: [
@@ -403,6 +405,7 @@ export const proyectos: Proyecto[] = [
       fondo: '#fff',
       color: '#8A3A12',
       tinta: '#fff',
+      doble: ['tableta'],
     },
     portada: 'https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776615549/character_muidv5.png',
     descripcion: 'Aquí os dejo un Design Book y un vídeo que recopilan todos mis proyectos relacionados con el diseño 2D y 3D de mi carrera.',
@@ -433,6 +436,29 @@ export const proyectos: Proyecto[] = [
       { tipo: 'video', url: 'https://res.cloudinary.com/dzjo5zpmz/video/upload/v1776616146/tiktok_wildnet_final_p2yfvz.mp4' },
       { tipo: 'video', url: 'https://res.cloudinary.com/dzjo5zpmz/video/upload/v1776616068/video_web_zfrr4o.mp4' },
       { tipo: 'imagen', url: 'https://res.cloudinary.com/dzjo5zpmz/image/upload/v1776615548/wildnet_v7qoyg.png' },
+    ],
+  },
+  {
+    id: 'iamebas',
+    titulo: 'IAmebas',
+    categoria: 'Trabajo Final de Máster',
+    filtros: ['programacion'],
+    cromo: {
+      imagen: '/assets/proyectos/iamebas-simulador.webp',
+      fondo: '#404040',
+      color: '#7CF03C',
+      tinta: '#10240A',
+      doble: ['ordenador', 'tableta', 'movil'],
+    },
+    portada: '/assets/proyectos/iamebas-compartir.jpg',
+    descripcion: 'Para mi Trabajo Final de Máster quise hacer algo distinto: un "Juego de la Vida" con un ecosistema depredador-presa. Diseñé en Unity un simulador 2D con cuatro especies de amebas (pacíficas, depredadoras, neutrales y virus), cada una con su genética y su comportamiento. Después ejecuté casi 2700 simulaciones y analicé los datos con Data Science y Machine Learning para agruparlas, detectar casos anómalos y encontrar los factores más decisivos. Al compararlas con modelos de población reales, comprobé que reproducían patrones biológicos como el ciclo depredador-presa.',
+    enlaceDemo: 'https://docs.google.com/document/d/1kmev50rGICAEDgoGFkCgvlt57rOKktUcTpq9vWQ7nX0/edit?usp=sharing',
+    portadaEnGaleria: true,
+    galeria: [
+      { tipo: 'imagen', url: '/assets/proyectos/iamebas-simulador.webp' },
+      { tipo: 'imagen', url: '/assets/proyectos/iamebas-menu.webp' },
+      { tipo: 'imagen', url: '/assets/proyectos/iamebas-grupos.webp' },
+      { tipo: 'imagen', url: '/assets/proyectos/iamebas-depredador-presa.webp' },
     ],
   },
 ];

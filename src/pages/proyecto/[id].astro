@@ -22,8 +22,8 @@ export function getStaticPaths() {
 const { proyecto, indice } = Astro.props;
 const { titulo, categoria, descripcion, cromo, enlaceRepo, enlaceDemo, trailer } = proyecto;
 
-// La imagen del cromo ya sale en grande arriba: no se repite en la galería
-const galeria = proyecto.galeria.filter(({ url }) => url !== cromo.imagen);
+// La imagen del cromo ya sale en grande arriba: no se repite en la galería, salvo que se pida
+const galeria = proyecto.galeria.filter(({ url }) => proyecto.portadaEnGaleria || url !== cromo.imagen);
 
 const total = proyectos.length;
 const vecinos = [

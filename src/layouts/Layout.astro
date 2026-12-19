@@ -19,7 +19,9 @@ const urlImagen = new URL(imagen, Astro.site);
 		<meta charset="UTF-8" />
 		<meta name="description" content={descripcion} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<!-- Si cambias el icono, sube el número: los navegadores guardan el anterior -->
+		<link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<link rel="canonical" href={url} />

@@ -34,14 +34,14 @@ Todos los proyectos están en `src/data/proyectos.ts`. Añade un bloque a la lis
   categoria: 'Página Web',
   filtros: ['programacion', 'diseño'], // programacion, multimedia, diseño u otros
   cromo: {
-    imagen: 'https://...', // de Cloudinary, o un archivo de public/assets/cromos/
+    imagen: 'https://...', // de Cloudinary, o un archivo de public/assets/
     entera: true, // opcional: muestra la imagen entera en vez de recortarla
     fondo: '#fff', // color detrás de la imagen
     color: '#123C7A', // rótulo del cromo y cabecera de su página
     tinta: '#fff', // texto sobre ese color
     doble: ['ordenador'], // opcional: pantallas en las que ocupa dos columnas
   },
-  portada: 'https://...', // opcional: imagen de Cloudinary al compartir el enlace
+  portada: 'https://...', // opcional: imagen al compartir el enlace (Cloudinary, o 1200x630 en public/assets/proyectos/)
   descripcion: 'De qué trata el proyecto.',
   enlaceRepo: 'https://github.com/...', // opcional, igual que enlaceDemo y trailer
   galeria: [
